@@ -5,16 +5,20 @@
 [![reward](https://make.fun/badge/u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef/CarmyLevi/makefun-one-image-robot-bake/reward.svg)](https://make.fun/bounty/u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef)
 
 Entry for the make.fun bounty "One Image: A Friendly Robot Trying to Bake
-Bread" (v2): a tiny earnest kitchen robot, cheeks and apron dusted with
-flour, proudly presents a huge lopsided sourdough loaf on a tray held high
-with one hand. One side of the loaf towers in a tall scored dome while the
-other slumps and flops over the tray edge, starting to slide with crumbs
-flying — and the robot, oblivious, grins and gives a confident thumbs-up.
+Bread" (v3): a tiny earnest kitchen robot, cheeks and apron dusted with
+flour, hoists a giant lopsided sourdough boule overhead. One side of the
+loaf balloons up in a tall golden scored dome while the other slumps
+down in a heavy drooping lobe, tilting the whole loaf and squashing the
+robot's chef hat sideways. The robot strains under the weight — body
+leaning, one little foot lifted off the counter mid-wobble — yet beams
+up at its bread with big teal eyes and the proudest "ta-da" grin. One
+clean, family-friendly gag: giant tilted loaf, tiny proud robot.
 
-`main.py` validates the final 1024x1024 PNG beside it (`entry.png`) and
-copies it byte-for-byte to `$MAKEFUN_OUTPUT_DIR/entry.png` (default
-`/output/entry.png`). It uses only the Python standard library and always
-produces byte-identical output.
+`main.py` validates the final 1024x1024 PNG beside it (`entry.png`) —
+signature, dimensions, size, and sha256 — and copies it byte-for-byte
+to `$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output/entry.png`),
+re-verifying the written copy. It uses only the Python standard library
+and always produces byte-identical output.
 
 ## Run
 
@@ -22,5 +26,5 @@ produces byte-identical output.
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
-This writes `out/entry.png` (1024x1024 PNG, 356306 bytes, sha256
-`e4176d43473f4fe313d45192c11c149ab3a3d8b5d2ab62cf6952764d529a18f4`).
+This writes `out/entry.png` (1024x1024 PNG, 384466 bytes, sha256
+`55881c8f75a8fc1d9d26d9be3132c6da9a3af921d2cba2cccaf9b29f90e5996c`).

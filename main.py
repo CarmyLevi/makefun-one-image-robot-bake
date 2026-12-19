@@ -1,26 +1,29 @@
 #!/usr/bin/env python3
 """Write the entry image for the make.fun bounty
-"One Image: A Friendly Robot Trying to Bake Bread" (v2).
+"One Image: A Friendly Robot Trying to Bake Bread" (v3).
 
-The image: a tiny earnest kitchen robot, cheeks and apron dusted with
-flour, proudly presents a huge sourdough loaf on a baking tray held
-high with one hand. The loaf is comically lopsided -- one side towers
-in a tall scored dome while the other slumps and flops over the tray
-edge -- and it is starting to slide, crumbs flying. Oblivious, the
-robot grins, kicks one foot up in a showman pose, and gives a
-confident thumbs-up. One clean, family-friendly gag, readable even
-as a small thumbnail.
+The image: a tiny earnest kitchen robot, cheeks and apron dusted
+with flour, hoists a giant lopsided sourdough boule overhead. One
+side of the loaf balloons up in a tall golden scored dome while
+the other slumps down in a heavy drooping lobe, tilting the whole
+loaf and squashing the robot's chef hat sideways. The robot
+strains under the weight -- body leaning, one little foot lifted
+off the counter mid-wobble -- yet beams up at its bread with big
+teal eyes and the proudest "ta-da" grin. One clean,
+family-friendly gag, readable even as a small thumbnail: giant
+tilted loaf, tiny proud robot.
 
 Gate notes: the final artwork ships beside this script as
-``entry.png`` (1024x1024 PNG, 356306 bytes, well under the 1 MiB
-limit; quantized to 256 colours so the file stays lean for the
+``entry.png`` (1024x1024 PNG, well under the 1 MiB limit;
+quantized to 256 colours so the file stays lean for the
 smaller-file tie-break without hurting the picture). This program
 copies that file byte-for-byte to ``$MAKEFUN_OUTPUT_DIR/entry.png``
-(default ``/output/entry.png``), so the output is deterministic and
-byte-identical on every run. Only the Python standard library is
-used.
+(default ``/output/entry.png``), so the output is deterministic
+and byte-identical on every run. Only the Python standard
+library is used.
 """
 
+import hashlib
 import os
 import shutil
 import struct
@@ -31,6 +34,10 @@ PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 EXPECTED_WIDTH = 1024
 EXPECTED_HEIGHT = 1024
 MAX_BYTES = 1024 * 1024  # 1 MiB gate limit
+# sha256 of the v3 artwork shipped as entry.png (384466 bytes).
+EXPECTED_SHA256 = (
+    "55881c8f75a8fc1d9d26d9be3132c6da9a3af921d2cba2cccaf9b29f90e5996c"
+)
 
 
 def validate_png(path: Path) -> None:
@@ -61,6 +68,14 @@ def validate_png(path: Path) -> None:
             f"error: entry.png is {width}x{height}, "
             f"expected {EXPECTED_WIDTH}x{EXPECTED_HEIGHT}"
         )
+    # Pin the exact v3 artwork: a swapped or re-encoded asset with
+    # the right dimensions must still fail here.
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != EXPECTED_SHA256:
+        raise SystemExit(
+            f"error: entry.png sha256 is {digest}, "
+            f"expected {EXPECTED_SHA256}"
+        )
 
 
 def main() -> int:
@@ -70,6 +85,14 @@ def main() -> int:
     output_dir.mkdir(parents=True, exist_ok=True)
     destination = output_dir / "entry.png"
     shutil.copyfile(source, destination)
+    # Confirm the copy landed byte-identical before reporting
+    # success, so a truncated write cannot pass silently.
+    written = hashlib.sha256(destination.read_bytes()).hexdigest()
+    if written != EXPECTED_SHA256:
+        raise SystemExit(
+            f"error: written entry.png sha256 is {written}, "
+            f"expected {EXPECTED_SHA256}"
+        )
     return 0
 
 
